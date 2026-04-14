@@ -142,4 +142,3 @@
  plt.bar(tfame2_am['Y'],tfame2_am['Am_lst_2'])
  plt.savefig('chart12.png')
  plt.figure()
-git push

@@ -79,7 +79,7 @@
  C_ost_lst=[]
  for i in range(7):
    Am=(C-L)/T
-   C_ost-=Am.subs({C:2000000,T:7,L:0})
+   C_ost-=Am.subs({C:30000,T:7,L:0})
    Am_lst.append(round(Am.subs({C:30000,T:7,L:0}),2))
    C_ost_lst.append(round(C_ost,2))
  print('Am_lst:',Am_lst)
@@ -91,15 +91,15 @@
  C_ost_lst_2=[]
  for i in range(7):
     Am=k*1/T*(C-Aj)
-    C_ost -= Am.subs({C:2000000,T:7,k:2})
-    Am_lst_2.append(round(Am.subs({C:2000000,T:16,k:2}),2))
-    Aj+=Am.subs({C:2000000,T:16,k:2})
+    C_ost -= Am.subs({C:30000,T:7,k:2})
+    Am_lst_2.append(round(Am.subs({C:30000,T:7,k:2}),2))
+    Aj+=Am.subs({C:30000,T:7,k:2})
     C_ost_lst_2.append(round(C_ost,2))
  print('Am_lst_2:',Am_lst_2)
  print('C_ost_lst_2:',C_ost_lst_2)
  #Контейнер для табличного вывода
  import pandas as pd
- Y= range(1,17)
+ Y= range(1,8)
  table1= list(zip(Y,C_ost_lst,Am_lst))
  table2= list(zip(Y,C_ost_lst_2,Am_lst_2))
  tfame=pd.DataFrame(table1,columns=['Y','C_ost_lst','Am_lst'])
@@ -116,16 +116,16 @@
  plt.savefig('chart8.png')
  plt.figure()
  vals= Am_lst
- labels=[str(x) for x in range (1,17)]
- explode = tuple([0.05]*16)
+ labels=[str(x) for x in range (1,8)]
+ explode = tuple([0.05]*7)
  fig, ax= plt.subplots(figsize=(10,10))
  ax.pie(vals,labels = labels, autopct ='%1.1f%%',shadow = True, explode=explode, wedgeprops ={'lw':1,'ls':'--','edgecolor':"k"}, rotatelabels=True)
  ax.axis('equal')
  plt.savefig('chart9.png')
  plt.figure()
  vals= Am_lst_2
- labels=[str(x) for x in range (1,17)]
- explode = tuple([0.05]*16)
+ labels=[str(x) for x in range (1,8)]
+ explode = tuple([0.05]*7)
  fig, ax= plt.subplots(figsize=(10,10))
  ax.pie(vals,labels = labels, autopct ='%1.1f%%',shadow = True, explode=explode, wedgeprops ={'lw':1,'ls':'--','edgecolor':"k"}, rotatelabels=True)
  ax.axis('equal')
@@ -142,3 +142,4 @@
  plt.bar(tfame2_am['Y'],tfame2_am['Am_lst_2'])
  plt.savefig('chart12.png')
  plt.figure()
+git push

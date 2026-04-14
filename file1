@@ -70,28 +70,28 @@
  plt.bar(tfame2_am['Y'],tfame2_am['Am_lst_2'])
  plt.savefig('chart6.png')
  plt.figure()
- #Индивидуальное задание
+ #Индивидуальное задание меняем на вариант 3 для ЛР3
  from sympy import *
  k,T,C,L = symbols ('k C T L')
  #1 способ Линейный
- C_ost=2000000
+ C_ost=30000
  Am_lst=[]
  C_ost_lst=[]
- for i in range(16):
+ for i in range(7):
    Am=(C-L)/T
-   C_ost-=Am.subs({C:2000000,T:16,L:0})
-   Am_lst.append(round(Am.subs({C:2000000,T:16,L:0}),2))
+   C_ost-=Am.subs({C:2000000,T:7,L:0})
+   Am_lst.append(round(Am.subs({C:30000,T:7,L:0}),2))
    C_ost_lst.append(round(C_ost,2))
  print('Am_lst:',Am_lst)
  print('C_ost_lst:',C_ost_lst)
  #2 способ Уменьш остатка
  Aj=0
- C_ost=2000000
+ C_ost=30000
  Am_lst_2=[]
  C_ost_lst_2=[]
- for i in range(16):
+ for i in range(7):
     Am=k*1/T*(C-Aj)
-    C_ost -= Am.subs({C:2000000,T:16,k:2})
+    C_ost -= Am.subs({C:2000000,T:7,k:2})
     Am_lst_2.append(round(Am.subs({C:2000000,T:16,k:2}),2))
     Aj+=Am.subs({C:2000000,T:16,k:2})
     C_ost_lst_2.append(round(C_ost,2))
